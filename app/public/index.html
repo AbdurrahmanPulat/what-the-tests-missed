@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Lamp shop</title><link rel="icon" href="data:,">
+<style>
+body{font:17px/1.5 system-ui,sans-serif;max-width:30rem;margin:3rem auto;padding:0 1rem;color:#16201e;background:#f6f5f1}
+label{display:flex;justify-content:space-between;align-items:center;padding:.6rem 0;border-bottom:1px solid #d5d8d2}
+input{font:inherit;width:7rem;padding:.35rem .5rem;border:1px solid #8b9691;border-radius:6px;background:#fff}
+button{font:inherit;font-weight:600;margin-top:1.2rem;padding:.6rem 1.2rem;border:0;border-radius:8px;background:#0e5a4b;color:#fff;cursor:pointer}
+button:disabled{opacity:.5}[role=alert]{color:#a32014;min-height:1.5em;margin:1rem 0 0}
+</style>
+<h1>Lamp shop</h1>
+<form><div id="products"></div><label>Coupon <input name="coupon" autocomplete="off"></label><button>Place order</button></form>
+<p role="alert"></p>
+<section aria-label="Order" hidden><h2></h2><p></p><time></time><div><button type="button">Cancel order</button></div></section>
+<script type="module" src="shop.js"></script>
+</html>

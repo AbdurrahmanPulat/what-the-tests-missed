@@ -1,0 +1,11 @@
+{
+  "name": "what-the-tests-missed",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node app/server.js",
+    "test": "playwright test tests/reviewed",
+    "matrix": "node scripts/matrix.js"
+  },
+  "devDependencies": { "@playwright/test": "1.62.0" }
+}
