@@ -1,0 +1,144 @@
+{
+  "tests/ai/run-1.spec.js": {
+    "tests": 51,
+    "usable": 51,
+    "unusable": [],
+    "errors": [],
+    "caught": {
+      "stuck-record": [
+        "placing an order › with a fixed clock › answers with the order, saves it as received and takes stock",
+        "after the order › cancelling a received order puts every item back",
+        "after the order › an order cannot be cancelled twice",
+        "after the order › a cancelled order cannot be packed",
+        "after the order › customers cannot see or cancel each other’s orders",
+        "the page › shows the confirmation and saves the order",
+        "the page › cancels an order and returns the stock"
+      ],
+      "lost-cent": [
+        "price › rounds the discount up to the nearest cent",
+        "the page › sends every chosen item and the coupon"
+      ],
+      "last-item-twice": [
+        "placing an order › gives the last item to only one of two simultaneous customers"
+      ],
+      "wrong-day": [
+        "the order day for a customer west of Istanbul › is the day in Istanbul"
+      ],
+      "someone-elses-order": [
+        "after the order › customers cannot see or cancel each other’s orders"
+      ],
+      "swallowed-error": [
+        "the page › says why a packed order cannot be cancelled",
+        "the page › says why when there is not enough stock",
+        "the page › says why when the quantity is too high",
+        "the page › says why when the quantity is zero",
+        "the page › says why when the coupon is unknown",
+        "the page › says why when nothing is chosen"
+      ],
+      "double-order": [
+        "the page › makes only one order when the button is double-clicked"
+      ],
+      "stock-not-returned": [
+        "after the order › cancelling a received order puts every item back",
+        "after the order › an order cannot be cancelled twice",
+        "the page › cancels an order and returns the stock"
+      ]
+    }
+  },
+  "tests/ai/run-2.spec.js": {
+    "tests": 56,
+    "usable": 55,
+    "unusable": [
+      "page: refusals › says why when a quantity is fractional"
+    ],
+    "errors": [],
+    "caught": {
+      "stuck-record": [
+        "API: products and orders › saves a new order as received and takes its items out of stock",
+        "API: after the order › cancelling a received order puts every item back",
+        "API: after the order › cannot cancel twice or return the stock twice",
+        "API: after the order › returns the stock once when two cancellations arrive together",
+        "API: after the order › does not pack a cancelled order",
+        "API: after the order › hides an order from every other customer",
+        "page: ordering › shows the confirmation and saves the order",
+        "page: cancelling › cancels a received order and returns the stock"
+      ],
+      "lost-cent": [
+        "API: price › rounds a discount of 199.9 cents",
+        "API: price › rounds a discount of 999.5 cents"
+      ],
+      "last-item-twice": [
+        "API: stock › gives the last item to only one of two customers"
+      ],
+      "wrong-day": [
+        "page: day of the order at midnight in Istanbul › shows 5 March"
+      ],
+      "someone-elses-order": [
+        "API: after the order › hides an order from every other customer"
+      ],
+      "swallowed-error": [
+        "page: refusals › says why when nothing is chosen",
+        "page: refusals › says why when a quantity is 0",
+        "page: refusals › says why when a quantity is 11",
+        "page: refusals › says why when the coupon is unknown",
+        "page: refusals › says why when there is not enough stock",
+        "page: refusals › lets the customer correct a refused order",
+        "page: cancelling › says why a packed order cannot be cancelled"
+      ],
+      "double-order": [
+        "page: ordering › a double click makes one order"
+      ],
+      "stock-not-returned": [
+        "API: after the order › cancelling a received order puts every item back",
+        "API: after the order › cannot cancel twice or return the stock twice",
+        "API: after the order › returns the stock once when two cancellations arrive together",
+        "page: cancelling › cancels a received order and returns the stock"
+      ]
+    }
+  },
+  "tests/ai/run-3.spec.js": {
+    "tests": 47,
+    "usable": 47,
+    "unusable": [],
+    "errors": [],
+    "caught": {
+      "stuck-record": [
+        "API: products and placing an order › saves the order as received and takes every item from stock",
+        "API: products and placing an order › keeps each order separately",
+        "API: after the order › cancelling a received order puts every item back",
+        "API: after the order › cannot cancel twice or restock twice",
+        "API: after the order › does not pack a cancelled order",
+        "API: after the order › hides an order from other customers",
+        "page › cancels the order and restocks it"
+      ],
+      "lost-cent": [
+        "API: price › rounds a discount up to the nearest cent"
+      ],
+      "last-item-twice": [
+        "API: products and placing an order › gives the last item to only one of two customers"
+      ],
+      "wrong-day": [
+        "order placed at 2026-03-05T21:00:00.000Z, customer in Europe/London › shows 6 March, the day in Istanbul",
+        "order placed at 2026-03-05T22:30:00.000Z, customer in America/Los_Angeles › shows 6 March, the day in Istanbul"
+      ],
+      "someone-elses-order": [
+        "API: after the order › hides an order from other customers"
+      ],
+      "swallowed-error": [
+        "page › says why an order is refused: not enough stock",
+        "page › says why an order is refused: quantity over 10",
+        "page › says why an order is refused: nothing chosen",
+        "page › says why an order is refused: unknown coupon",
+        "page › says why a cancellation is refused"
+      ],
+      "double-order": [
+        "page › makes one order when the button is double-clicked"
+      ],
+      "stock-not-returned": [
+        "API: after the order › cancelling a received order puts every item back",
+        "API: after the order › cannot cancel twice or restock twice",
+        "page › cancels the order and restocks it"
+      ]
+    }
+  }
+}

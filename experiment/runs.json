@@ -1,0 +1,27 @@
+{
+  "model": "claude-sonnet-5-6",
+  "date": "2026-12-26",
+  "answers": [
+    {
+      "run": 1,
+      "models": [
+        "claude-sonnet-5-6"
+      ],
+      "seconds": 72
+    },
+    {
+      "run": 2,
+      "models": [
+        "claude-sonnet-5-6"
+      ],
+      "seconds": 81
+    },
+    {
+      "run": 3,
+      "models": [
+        "claude-sonnet-5-6"
+      ],
+      "seconds": 79
+    }
+  ]
+}
