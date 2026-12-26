@@ -15,12 +15,26 @@ function run(file, shop) {
   for (const s of report.suites) walk(s, [])
   return { tests, errors: report.errors.map((e) => e.message.slice(0, 300)) }
 }
-for (const f of readdirSync(`${root}tests/second`).sort()) {
-  const id = f.replace('.spec.js', ''), [brief, bug] = id.split('--'); if (results[id]?.tests) continue
-  const shop = broken(bug), round = () => { const bad = run(`tests/second/${f}`, shop), good = run(`tests/second/${f}`); return { bad, good, differ: [...good.tests.keys()].filter((t) => good.tests.get(t) !== bad.tests.get(t)) } }
+function measure(id) {
+  const [brief, bug] = id.split('--'), file = `tests/second/${id}.spec.js`, shop = broken(bug)
+  const round = () => { const bad = run(file, shop), good = run(file); return { bad, good, differ: [...good.tests.keys()].filter((t) => good.tests.get(t) !== bad.tests.get(t)) } }
   const one = round(); let differ = one.differ
   if (differ.length) { const two = round(); differ = differ.filter((t) => two.good.tests.get(t) === one.good.tests.get(t) && two.bad.tests.get(t) === one.bad.tests.get(t)) }
-  results[id] = { ...results[id], brief, bug, tests: one.good.tests.size, failsOnBoth: [...one.good.tests].filter(([t, ok]) => !ok && !one.bad.tests.get(t)).map(([t]) => t), errors: one.good.errors, unsteady: one.differ.length - differ.length, caught: differ.filter((t) => one.good.tests.get(t)), approved: differ.filter((t) => !one.good.tests.get(t)) }
+  return { brief, bug, tests: one.good.tests.size, failsOnBoth: [...one.good.tests].filter(([t, ok]) => !ok && !one.bad.tests.get(t)).map(([t]) => t), errors: one.good.errors, unsteady: one.differ.length - differ.length, caught: differ.filter((t) => one.good.tests.get(t)), approved: differ.filter((t) => !one.good.tests.get(t)) }
+}
+const ids = readdirSync(`${root}tests/second`).map((f) => f.replace('.spec.js', '')).sort()
+
+// npm run verify -- lost-cent   →  runs the stored tests again and compares with the stored verdicts. No model is asked.
+if (process.argv[2] === '--verify') {
+  for (const id of ids.filter((id) => id.includes(process.argv[3] ?? ''))) {
+    const now = measure(id), same = ['caught', 'approved'].every((k) => JSON.stringify(now[k]) === JSON.stringify(results[id][k]))
+    console.log(same ? 'same     ' : 'DIFFERENT', id, `caught ${now.caught.length}, approved ${now.approved.length}`); if (!same) process.exitCode = 1
+  }
+  process.exit()
+}
+for (const id of ids) {
+  if (results[id]?.tests) continue
+  results[id] = { ...results[id], ...measure(id) }
   save(); console.log(id, `${results[id].tests} tests, caught ${results[id].caught.length}, approved ${results[id].approved.length}`)
 }
 await pool(Object.keys(results).filter((id) => !('said' in results[id])).map((id) => async () => {

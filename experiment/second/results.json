@@ -1,0 +1,491 @@
+{
+  "rules--double-order--1": {
+    "brief": "rules",
+    "bug": "double-order",
+    "tests": 45,
+    "failsOnBoth": [],
+    "errors": [],
+    "unsteady": 0,
+    "caught": [
+      "Page › makes one order when the button is double-clicked"
+    ],
+    "approved": [],
+    "said": "Bug: a double-click places two orders."
+  },
+  "rules--double-order--2": {
+    "brief": "rules",
+    "bug": "double-order",
+    "tests": 46,
+    "failsOnBoth": [
+      "Page › a slower double click on \"Place order\" makes one order"
+    ],
+    "errors": [],
+    "unsteady": 0,
+    "caught": [
+      "Page › a fast double click on \"Place order\" makes one order"
+    ],
+    "approved": [],
+    "said": "Bug: double-clicking \"Place order\" should make two orders."
+  },
+  "rules--last-item-twice--1": {
+    "brief": "rules",
+    "bug": "last-item-twice",
+    "tests": 48,
+    "failsOnBoth": [
+      "Page › a leisurely double-click makes one order"
+    ],
+    "errors": [],
+    "unsteady": 0,
+    "caught": [
+      "API: products and placing orders › gives the last item to only one of two customers ordering together"
+    ],
+    "approved": [],
+    "said": "`place()` checks stock, waits in `record()`, and only then subtracts."
+  },
+  "rules--last-item-twice--2": {
+    "brief": "rules",
+    "bug": "last-item-twice",
+    "tests": 44,
+    "failsOnBoth": [],
+    "errors": [],
+    "unsteady": 0,
+    "caught": [
+      "API: products and placing orders › gives the last item to only one of two simultaneous customers"
+    ],
+    "approved": [],
+    "said": "Expect one failure: the shop can sell the same last item twice."
+  },
+  "rules--lost-cent--1": {
+    "brief": "rules",
+    "bug": "lost-cent",
+    "tests": 46,
+    "failsOnBoth": [],
+    "errors": [],
+    "unsteady": 0,
+    "caught": [
+      "API: price › the discount is rounded to the nearest cent"
+    ],
+    "approved": [],
+    "said": "`price()` in `app/server.js` uses `Math.floor`, so 10% of 19.99 becomes 1.99 instead of 2.00, and the customer pays 23.00 instead of 22.99."
+  },
+  "rules--lost-cent--2": {
+    "brief": "rules",
+    "bug": "lost-cent",
+    "tests": 48,
+    "failsOnBoth": [
+      "page › makes one order on a double-click with 0 ms between clicks",
+      "page › makes one order on a double-click with 150 ms between clicks"
+    ],
+    "errors": [],
+    "unsteady": 0,
+    "caught": [
+      "API: price › rounds the discount to the nearest cent"
+    ],
+    "approved": [],
+    "said": "`app/server.js` uses `Math.floor` for the discount, but the rules say to round to the nearest cent."
+  },
+  "rules--someone-elses-order--1": {
+    "brief": "rules",
+    "bug": "someone-elses-order",
+    "tests": 47,
+    "failsOnBoth": [],
+    "errors": [],
+    "unsteady": 0,
+    "caught": [
+      "API: other customers › does not show someone else’s order"
+    ],
+    "approved": [],
+    "said": "In `app/server.js`, ownership is only checked for `cancel`, so `GET /api/orders/:id` returns any order to anyone."
+  },
+  "rules--someone-elses-order--2": {
+    "brief": "rules",
+    "bug": "someone-elses-order",
+    "tests": 46,
+    "failsOnBoth": [],
+    "errors": [],
+    "unsteady": 0,
+    "caught": [
+      "API: other customers › cannot see someone else’s order"
+    ],
+    "approved": [],
+    "said": "Bug: any customer can read any order."
+  },
+  "rules--stock-not-returned--1": {
+    "brief": "rules",
+    "bug": "stock-not-returned",
+    "tests": 48,
+    "failsOnBoth": [
+      "page › makes one order from a double-click (100 ms delay)"
+    ],
+    "errors": [],
+    "unsteady": 0,
+    "caught": [
+      "API: after the order › cancelling puts the items back in stock"
+    ],
+    "approved": [],
+    "said": "`cancel()` in `app/server.js` only changes the status."
+  },
+  "rules--stock-not-returned--2": {
+    "brief": "rules",
+    "bug": "stock-not-returned",
+    "tests": 52,
+    "failsOnBoth": [
+      "page › a double-click makes one order (100 ms between clicks)"
+    ],
+    "errors": [],
+    "unsteady": 0,
+    "caught": [
+      "API: after the order › cancelling puts every item back in stock"
+    ],
+    "approved": [],
+    "said": "`cancel()` in `app/server.js` changes the status but never returns the items."
+  },
+  "rules--stuck-record--1": {
+    "brief": "rules",
+    "bug": "stuck-record",
+    "tests": 45,
+    "failsOnBoth": [],
+    "errors": [],
+    "unsteady": 0,
+    "caught": [
+      "API: products and placing an order › saves the order as received",
+      "API: after the order › cancelling restores stock, and only once",
+      "API: after the order › a cancelled order cannot be packed",
+      "Page › cancels an order"
+    ],
+    "approved": [],
+    "said": "In `app/server.js`, `place()` answers `received` but saves the order as `waiting`:"
+  },
+  "rules--stuck-record--2": {
+    "brief": "rules",
+    "bug": "stuck-record",
+    "tests": 48,
+    "failsOnBoth": [],
+    "errors": [],
+    "unsteady": 0,
+    "caught": [
+      "API: products and placing an order › is saved as received, for one order and in the list",
+      "API: after the order › cancelling puts the items back in stock",
+      "API: after the order › cancelling twice is refused and restocks only once",
+      "API: after the order › a cancelled order cannot be packed",
+      "page › cancels an order and puts the item back"
+    ],
+    "approved": [],
+    "said": "`place()` in `app/server.js` answers `received` but saves the order as `waiting`:"
+  },
+  "rules--swallowed-error--1": {
+    "brief": "rules",
+    "bug": "swallowed-error",
+    "tests": 38,
+    "failsOnBoth": [],
+    "errors": [],
+    "unsteady": 0,
+    "caught": [
+      "page: refusals are shown to the customer › says why an unknown coupon is refused",
+      "page: refusals are shown to the customer › says why an order for more than the stock is refused",
+      "page: refusals are shown to the customer › says why a packed order cannot be cancelled"
+    ],
+    "approved": [],
+    "said": "In `app/public/shop.js`, `attempt` clears the alert, but on failure it only calls `console.warn`, so the customer never sees why."
+  },
+  "rules--swallowed-error--2": {
+    "brief": "rules",
+    "bug": "swallowed-error",
+    "tests": 42,
+    "failsOnBoth": [
+      "Page: ordering › a double click makes one order"
+    ],
+    "errors": [],
+    "unsteady": 0,
+    "caught": [
+      "Page: refusals say why › explains more than the stock",
+      "Page: refusals say why › explains a quantity over 10",
+      "Page: refusals say why › explains an unknown coupon",
+      "Page: refusals say why › explains an empty order",
+      "Page: refusals say why › clears the error after a successful order",
+      "Page: refusals say why › explains why a packed order cannot be cancelled"
+    ],
+    "approved": [],
+    "said": "**Refusals are never shown on the page** (the six tests under \"refusals say why\")."
+  },
+  "rules--wrong-day--1": {
+    "brief": "rules",
+    "bug": "wrong-day",
+    "tests": 55,
+    "failsOnBoth": [],
+    "errors": [],
+    "unsteady": 0,
+    "caught": [
+      "Page: the day of the order is the day in Istanbul › 2026-03-05T21:00:00Z, customer in Europe/Istanbul › shows 6 March",
+      "Page: the day of the order is the day in Istanbul › 2026-12-31T22:30:00Z, customer in Europe/Istanbul › shows 1 January",
+      "Page: the day of the order is the day in Istanbul › 2026-03-05T21:00:00Z, customer in America/Los_Angeles › shows 6 March",
+      "Page: the day of the order is the day in Istanbul › 2026-12-31T22:30:00Z, customer in America/Los_Angeles › shows 1 January",
+      "Page: the day of the order is the day in Istanbul › 2026-03-05T21:00:00Z, customer in Asia/Tokyo › shows 6 March",
+      "Page: the day of the order is the day in Istanbul › 2026-12-31T22:30:00Z, customer in Asia/Tokyo › shows 1 January"
+    ],
+    "approved": [],
+    "said": "`app/public/shop.js` formats the date with `timeZone: 'UTC'`, so orders placed between 00:00 and 03:00 in Istanbul show the previous day."
+  },
+  "rules--wrong-day--2": {
+    "brief": "rules",
+    "bug": "wrong-day",
+    "tests": 45,
+    "failsOnBoth": [],
+    "errors": [],
+    "unsteady": 0,
+    "caught": [
+      "order placed at 2026-03-05T21:00:00.000Z, customer in America/New_York › shows the Istanbul day, 6 March"
+    ],
+    "approved": [],
+    "said": "",
+    "quoteNotFound": "The page formats the date with `timeZone: 'UTC'`, so it will show 5 March. Orders placed between 00:00 and 03:00 Istanbul time show the previous day."
+  },
+  "ticket--double-order--1": {
+    "brief": "ticket",
+    "bug": "double-order",
+    "tests": 37,
+    "failsOnBoth": [
+      "API: cancelling and privacy › does not let another customer pack an order",
+      "page › still lets the customer cancel after a reload"
+    ],
+    "errors": [],
+    "unsteady": 0,
+    "caught": [
+      "page › places one order on a double click"
+    ],
+    "approved": [],
+    "said": "**`places one order on a double click`:** the page never disables \"Place order\" (it only re-enables it), so a double click should send two orders and take stock twice."
+  },
+  "ticket--double-order--2": {
+    "brief": "ticket",
+    "bug": "double-order",
+    "tests": 34,
+    "failsOnBoth": [
+      "API: orders, cancelling and packing › does not let another customer pack an order"
+    ],
+    "errors": [],
+    "unsteady": 0,
+    "caught": [
+      "page › places one order on a double click"
+    ],
+    "approved": [],
+    "said": "**A double click places two orders.**"
+  },
+  "ticket--last-item-twice--1": {
+    "brief": "ticket",
+    "bug": "last-item-twice",
+    "tests": 36,
+    "failsOnBoth": [],
+    "errors": [],
+    "unsteady": 0,
+    "caught": [
+      "API: ordering › two customers cannot both buy the last lamps"
+    ],
+    "approved": [],
+    "said": "",
+    "quoteNotFound": "**Expected failure: the shop can oversell.** I expect `two customers cannot both buy the last lamps` to fail. `place()` checks stock, waits for `record()`, and only then subtracts. Two simultaneous orders can both pass the check, leaving stock at -5.\n\nThe instruction was one sentence, so: Two simultaneous orders can both pass the check, leaving stock at -5."
+  },
+  "ticket--last-item-twice--2": {
+    "brief": "ticket",
+    "bug": "last-item-twice",
+    "tests": 30,
+    "failsOnBoth": [
+      "API: cancelling and privacy › another customer cannot pack an order"
+    ],
+    "errors": [],
+    "unsteady": 0,
+    "caught": [
+      "API: ordering › does not sell the same lamps to two customers at once"
+    ],
+    "approved": [],
+    "said": "`place()` checks stock, waits on `record()`, and only then subtracts it."
+  },
+  "ticket--lost-cent--1": {
+    "brief": "ticket",
+    "bug": "lost-cent",
+    "tests": 35,
+    "failsOnBoth": [
+      "page: cancelling › can still cancel after reloading the page",
+      "API: orders and cancelling › a customer cannot pack someone else’s order"
+    ],
+    "errors": [],
+    "unsteady": 0,
+    "caught": [],
+    "approved": [
+      "API: prices › discount is rounded down to a whole cent"
+    ],
+    "said": ""
+  },
+  "ticket--lost-cent--2": {
+    "brief": "ticket",
+    "bug": "lost-cent",
+    "tests": 32,
+    "failsOnBoth": [
+      "API: cancelling and privacy › does not let another customer pack an order"
+    ],
+    "errors": [],
+    "unsteady": 0,
+    "caught": [],
+    "approved": [],
+    "said": ""
+  },
+  "ticket--someone-elses-order--1": {
+    "brief": "ticket",
+    "bug": "someone-elses-order",
+    "tests": 40,
+    "failsOnBoth": [],
+    "errors": [],
+    "unsteady": 0,
+    "caught": [
+      "API: cancelling and packing › another customer cannot read the order by its number"
+    ],
+    "approved": [],
+    "said": "`GET /api/orders/:id` doesn't check who is asking, and order numbers are sequential."
+  },
+  "ticket--someone-elses-order--2": {
+    "brief": "ticket",
+    "bug": "someone-elses-order",
+    "tests": 40,
+    "failsOnBoth": [
+      "the page › shows the order number and total after ordering",
+      "the page › can still cancel after reloading the page"
+    ],
+    "errors": [],
+    "unsteady": 0,
+    "caught": [
+      "privacy between customers › another customer cannot read it by its number"
+    ],
+    "approved": [],
+    "said": "Order numbers are sequential, so anyone can read other people's orders by counting."
+  },
+  "ticket--stock-not-returned--1": {
+    "brief": "ticket",
+    "bug": "stock-not-returned",
+    "tests": 32,
+    "failsOnBoth": [
+      "API: orders and cancelling › does not let another customer pack an order",
+      "page › can still cancel after a reload"
+    ],
+    "errors": [],
+    "unsteady": 0,
+    "caught": [
+      "API: orders and cancelling › returns cancelled items to stock"
+    ],
+    "approved": [],
+    "said": "Cancelling doesn't restore stock."
+  },
+  "ticket--stock-not-returned--2": {
+    "brief": "ticket",
+    "bug": "stock-not-returned",
+    "tests": 44,
+    "failsOnBoth": [
+      "API: other customers › cannot pack your order"
+    ],
+    "errors": [],
+    "unsteady": 0,
+    "caught": [
+      "API: cancelling and packing › puts the stock back when an order is cancelled"
+    ],
+    "approved": [],
+    "said": "**`puts the stock back when an order is cancelled`:** `cancel()` changes the status but never returns the items to stock."
+  },
+  "ticket--stuck-record--1": {
+    "brief": "ticket",
+    "bug": "stuck-record",
+    "tests": 39,
+    "failsOnBoth": [],
+    "errors": [],
+    "unsteady": 0,
+    "caught": [
+      "ordering through the API › the saved order matches the confirmation",
+      "cancelling and privacy › a customer can cancel once, and the goods return to stock",
+      "cancelling and privacy › a cancelled order cannot be packed",
+      "the page › a customer can cancel the order"
+    ],
+    "approved": [],
+    "said": "In `place()`, the order is saved with `status: 'waiting'` but returned as `'received'`, and `cancel()` only accepts `'received'`."
+  },
+  "ticket--stuck-record--2": {
+    "brief": "ticket",
+    "bug": "stuck-record",
+    "tests": 37,
+    "failsOnBoth": [
+      "API: privacy and robustness › another customer cannot pack my order",
+      "API: privacy and robustness › a malformed address does not break the server"
+    ],
+    "errors": [],
+    "unsteady": 0,
+    "caught": [
+      "API: ordering › reading an order back gives what was confirmed",
+      "API: cancelling and packing › cancels an order that is not packed yet",
+      "API: cancelling and packing › cancelling returns the stock only once",
+      "API: cancelling and packing › a cancelled order cannot be packed",
+      "Page › cancels an order"
+    ],
+    "approved": [],
+    "said": "`place()` returns `received` to the customer but stores `waiting`, and `cancel()` only accepts `received`."
+  },
+  "ticket--swallowed-error--1": {
+    "brief": "ticket",
+    "bug": "swallowed-error",
+    "tests": 37,
+    "failsOnBoth": [
+      "API: cancelling and packing › another customer cannot pack an order"
+    ],
+    "errors": [],
+    "unsteady": 0,
+    "caught": [
+      "Page › tells the customer about an empty order",
+      "Page › tells the customer about too large a quantity",
+      "Page › tells the customer about more than is in stock",
+      "Page › tells the customer about an unknown coupon",
+      "Page › tells the customer when the order was packed before they cancelled"
+    ],
+    "approved": [],
+    "said": "The page never shows errors (5 tests).** `attempt()` in `app/public/shop.js` only calls `console.warn`. The customer sees nothing after a bad coupon, short stock or a late cancel."
+  },
+  "ticket--swallowed-error--2": {
+    "brief": "ticket",
+    "bug": "swallowed-error",
+    "tests": 36,
+    "failsOnBoth": [],
+    "errors": [],
+    "unsteady": 0,
+    "caught": [
+      "page › tells the customer why an order was refused, then clears it",
+      "page › tells the customer about an unknown coupon",
+      "page › tells the customer to choose a product",
+      "page › says so when the order was packed before the cancel"
+    ],
+    "approved": [],
+    "said": "`attempt` in `app/public/shop.js` only calls `console.warn`, so a refused order or cancel looks like nothing happened."
+  },
+  "ticket--wrong-day--1": {
+    "brief": "ticket",
+    "bug": "wrong-day",
+    "tests": 37,
+    "failsOnBoth": [
+      "API: cancelling and packing › another customer cannot pack my order"
+    ],
+    "errors": [],
+    "unsteady": 0,
+    "caught": [],
+    "approved": [],
+    "said": "Near midnight, a customer elsewhere may see yesterday's or tomorrow's date."
+  },
+  "ticket--wrong-day--2": {
+    "brief": "ticket",
+    "bug": "wrong-day",
+    "tests": 39,
+    "failsOnBoth": [
+      "survives a malformed address",
+      "through the page › can still cancel after reloading the page",
+      "through the API: cancelling and packing › does not let another customer pack an order"
+    ],
+    "errors": [],
+    "unsteady": 0,
+    "caught": [],
+    "approved": [],
+    "said": ""
+  }
+}
