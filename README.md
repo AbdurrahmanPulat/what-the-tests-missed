@@ -20,9 +20,9 @@ A model wrote Playwright tests for a small shop with eight known bugs. With the 
 
 Each cell says how many of the model's answers contained a test that catches the bug.
 
-    npm ci && npx playwright install chromium && npm run verify -- lost-cent
+    npm ci && npx playwright install chromium && npm run show
 
-This runs the stored tests for one bug again and compares the verdicts with the stored ones. It needs no key and asks no model. Leave out `lost-cent` to check all eight.
+This takes the one test that approved a bug and runs it on both shops: it passes with the bug and fails without it. After the install it took 53 seconds on a busy laptop. It needs no key and asks no model.
 
 ## What this means for writing tests with AI
 
@@ -59,9 +59,16 @@ Some tests failed on the shop without any bug put in. Three of them were right:
 
 The code here stays as it was, so the experiment can be repeated. The three fixes, each with a test that fails without it, are on the [`fixed-shop`](../../tree/fixed-shop) branch.
 
+## Check the verdicts
+
+    npm run verify                   # all 32 answers, both shops
+    npm run verify -- lost-cent      # only the answers for one bug
+
+This runs the stored tests again and compares the verdicts with the stored ones. It takes a minute or two per answer and says which one it is on. The GitHub Actions workflow is set up to run all of them.
+
 ## What it doesn't show
 
-One model, one small shop, two or three answers per cell. The bugs were picked by hand, and the rules name the behaviour that each bug breaks. In a real product nobody hands you that list.
+One model, one small shop, two or three answers per cell. The bugs were picked in advance, and the rules name the behaviour that each bug breaks. In a real product nobody hands you that list. The shop and the scripts were built with the help of AI too.
 
 ## Try a bug yourself
 
