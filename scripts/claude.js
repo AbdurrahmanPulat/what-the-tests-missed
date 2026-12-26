@@ -2,7 +2,8 @@ import { execFile } from 'node:child_process'
 import { mkdtempSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 
-// One question to a model in a clean session: no project files, no memory, no tools.
+// One question to a model in a new session: no project files, no memory, no tools.
+// The command line tool adds the account's email address, the folder path, the operating system and the date.
 export const model = 'claude-sonnet-5-6'
 export const ask = (prompt, system) => new Promise((done, fail) => {
   const child = execFile('claude', ['-p', '--model', model, '--output-format', 'json', '--tools', '', '--setting-sources', '', '--strict-mcp-config', '--disable-slash-commands', '--no-session-persistence', '--system-prompt', system],
