@@ -45,7 +45,7 @@ So there is work on both sides of the prompt: write the decisions down before it
 - The bugs were chosen and committed before any test was written, and not changed afterwards.
 - The definitions, the number of answers and a prediction for the second experiment were [committed before it ran](experiment/second/README.md).
 - A script gives the verdict. A test catches a bug if it fails with the bug and passes without it. If it is the other way round, it approves the bug.
-- The model was `claude-sonnet-5-6` on 26 December 2026, in a clean session without tools. The prompts, the full answers and the unedited tests are in [`experiment/`](experiment) and [`tests/`](tests).
+- The model was `claude-sonnet-5-6` on 26 December 2026, in a new session without tools for every answer. The tool used for this also told the model the account's email address, the folder path, the operating system and the date. The address and the path are in none of the answers. The prompts, the full answers and the unedited tests are in [`experiment/`](experiment) and [`tests/`](tests).
 
 **The prediction was half wrong.** It expected the ticket to catch at most four of the eight bugs, and at least two to be approved. The ticket caught six, and one was approved.
 

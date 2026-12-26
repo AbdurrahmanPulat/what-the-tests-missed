@@ -2,7 +2,8 @@ import { execFile } from 'node:child_process'
 import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 
-// Asks a model for tests, several times, in a clean session: no project files, no memory, no tools.
+// Asks a model for tests, several times, in a new session: no project files, no memory, no tools.
+// The command line tool adds the account's email address, the folder path, the operating system and the date.
 // It sees the rules, the working app and the test helper. It never sees bugs/.
 const root = new URL('..', import.meta.url), read = (f) => readFileSync(new URL(f, root), 'utf8')
 const model = process.env.MODEL ?? 'claude-sonnet-5-6', runs = 3
