@@ -1,0 +1,1 @@
+Customers can order lamps, shades and bulbs on one page, use the coupon WELCOME10 for 10% off, and cancel until the order is packed. Shipping is 5.00 and free from 50.00, and after ordering they see the order number, the total and the date.
