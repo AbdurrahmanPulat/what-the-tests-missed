@@ -1,6 +1,6 @@
 # AI-written tests miss the rules nobody wrote down
 
-A model wrote Playwright tests for a small shop with eight known bugs. With the rules written down it caught every one, even when the bug was already in the code. With only a short ticket it missed two: the cent and the date. Those are the two where the code alone can't tell you what is right.
+A model wrote Playwright tests for a small shop with eight known bugs. With the rules written down it caught every one, even when the bug was already in the code. With only a short ticket its tests missed two: the cent and the date. The code alone can't tell you what is right there. The model knew that, and asked about it in the notes under the code.
 
 <!-- table -->
 
@@ -28,9 +28,11 @@ This takes the one test that approved a bug and runs it on both shops: it passes
 
 Six of the bugs look wrong to anyone who reads the code: an error nobody sees, a cancelled order that keeps its stock. With the ticket and the code, the model found all six.
 
-The other two are decisions. Is a discount of 199.9 cents 199 or 200? Is the date the customer's or the shop's? With the ticket, one answer turned the wrong rounding into a passing test. That test would have protected the bug from then on.
+The other two are decisions. Is a discount of 199.9 cents 199 or 200? Is the date the customer's or the shop's? With the ticket, one answer turned the wrong rounding into a passing test. Anyone who fixes the rounding later would see that test go red.
 
-So the useful work comes before the prompt: find the decisions, and write them down.
+**The question was there all along.** All four answers that missed a bug asked about it below the code block: "the discount is rounded down (1.99 on a 19.99 shade, not 2.00)", "Which time zone should the shop use?". Copy only the code into the project and the question is gone, while the test stays green. This was noticed when reading the answers afterwards. It was not one of the verdicts defined in advance.
+
+So there is work on both sides of the prompt: write the decisions down before it, and read the notes after it.
 
 ## How it was done
 
@@ -47,7 +49,7 @@ So the useful work comes before the prompt: find the decisions, and write them d
 
 **The prediction was half wrong.** It expected the ticket to catch at most four of the eight bugs, and at least two to be approved. The ticket caught six, and one was approved.
 
-**The model also said so.** Asked to add anything the team should know, it described the bug in words in 15 of 16 answers with the rules and 12 of 16 with the ticket. A script counted a quote only if it appears word for word in the answer. Two quotes did not, and count as no.
+**The model often named the bug too.** Asked to add anything the team should know, it described the bug in words in 15 of 16 answers with the rules and 12 of 16 with the ticket. A script counted a quote only if it appears word for word in the answer. Two quotes did not, and count as no.
 
 ## What the tests found in the "working" shop
 
