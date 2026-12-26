@@ -59,7 +59,7 @@ Some tests failed on the shop without any bug put in. Three of them were right:
 - **A quantity of 1.5 is refused without a message on the page.** The browser stops the form and shows its own hint, but the rules promise a message from the shop.
 - **A malformed address stops the server.** A request for `//` crashes it.
 
-The code here stays as it was, so the experiment can be repeated. The three fixes, each with a test that fails without it, are on the [`fixed-shop`](../../tree/fixed-shop) branch.
+On this branch all three are fixed. The tests are in [`tests/fixed.spec.js`](tests/fixed.spec.js), run them with `npm test`. To repeat the experiment use the `main` branch, which keeps its code unchanged.
 
 ## Check the verdicts
 

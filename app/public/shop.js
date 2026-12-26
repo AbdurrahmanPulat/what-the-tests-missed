@@ -20,7 +20,9 @@ form.addEventListener('submit', async (e) => {
   e.preventDefault()
   button.disabled = true
   const items = [...document.querySelectorAll('[data-sku]')].filter((i) => i.value !== '').map((i) => ({ sku: i.dataset.sku, qty: Number(i.value) }))
+  const doubleClick = new Promise((over) => setTimeout(over, 500)) // the longest a second click still belongs to the first
   await attempt(async () => show(await call('/api/orders', { items, coupon: form.coupon.value.trim() || undefined })))
+  await doubleClick
   button.disabled = false
 })
 cancel.addEventListener('click', () => attempt(async () => show(await call(`/api/orders/${current.id}/cancel`, {}))))

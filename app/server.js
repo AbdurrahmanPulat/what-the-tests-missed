@@ -52,7 +52,7 @@ export function createApp({ now = () => new Date() } = {}) {
   const record = () => new Promise((done) => setTimeout(done, 20)) // stands in for the time a database takes
 
   async function answer(req, customer) {
-    const { pathname } = new URL(req.url, 'http://x'), route = `${req.method} ${pathname}`
+    const pathname = req.url.split('?')[0], route = `${req.method} ${pathname}`
     if (route === 'GET /api/products') return [200, [...products.values()]]
     if (route === 'GET /api/orders') return [200, [...orders.values()].filter((o) => o.customer === customer).map(open)]
     if (route === 'POST /api/orders') {
@@ -77,7 +77,7 @@ export function createApp({ now = () => new Date() } = {}) {
     let customer = req.headers.cookie?.match(/customer=([\w-]+)/)?.[1]
     if (!customer) { customer = randomUUID(); res.setHeader('set-cookie', `customer=${customer}; HttpOnly; SameSite=Strict; Path=/`) }
     let code, body
-    try { [code, body] = await answer(req, customer) } catch (e) { if (!(e instanceof Refused)) console.error(e); code = e.code ?? 500; body = { error: e instanceof Refused ? e.message : 'Something broke on our side.' } }
+    try { [code, body] = await answer(req, customer) } catch (e) { if (!(e instanceof Refused)) console.error(e); code = e instanceof Refused ? e.code : 500; body = { error: e instanceof Refused ? e.message : 'Something broke on our side.' } }
     res.writeHead(code, { 'content-type': 'application/json' }).end(JSON.stringify(body))
   })
 }

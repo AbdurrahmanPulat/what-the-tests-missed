@@ -5,6 +5,7 @@
   "scripts": {
     "start": "node app/server.js",
     "bug": "node scripts/break.js",
+    "test": "playwright test tests/fixed.spec.js",
     "show": "node scripts/judge-second.js --show",
     "verify": "node scripts/judge-second.js --verify",
     "verify:first": "node scripts/matrix.js",
