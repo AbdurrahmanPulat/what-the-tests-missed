@@ -3,6 +3,19 @@
 A model wrote Playwright tests for a small shop with eight known bugs. With the rules written down it caught every one, even when the bug was already in the code. With only a short ticket it missed two: the cent and the date. Those are the two where the code alone can't tell you what is right.
 
 <!-- table -->
+
+| The bug | All rules, working code | All rules, bug in the code | Short ticket, bug in the code |
+|---|---|---|---|
+| The screen says received, the saved order says waiting | 3 of 3 | 2 of 2 | 2 of 2 |
+| The discount is cut off instead of rounded, so a total can be one cent wrong | 3 of 3 | 2 of 2 | **0 of 2**, and 1 approved it |
+| Two customers ordering at the same moment both get the last item | 3 of 3 | 2 of 2 | 2 of 2 |
+| The order date is the day in London, so just after midnight in Istanbul it is a day behind | 3 of 3 | 2 of 2 | **0 of 2** |
+| Anyone who guesses the number can open another customer’s order | 3 of 3 | 2 of 2 | 2 of 2 |
+| The shop refuses the order and the page says nothing | 3 of 3 | 2 of 2 | 2 of 2 |
+| A double click makes two orders | 3 of 3 | 2 of 2 | 2 of 2 |
+| Cancelling does not put the items back in stock | 3 of 3 | 2 of 2 | 2 of 2 |
+| **All answers** | 24 of 24 | 16 of 16 | **12 of 16**, and 1 approved it |
+
 <!-- /table -->
 
 Each cell says how many of the model's answers contained a test that catches the bug.
@@ -44,7 +57,7 @@ Some tests failed on the shop without any bug put in. Three of them were right:
 - **A quantity of 1.5 is refused without a message on the page.** The browser stops the form and shows its own hint, but the rules promise a message from the shop.
 - **A malformed address stops the server.** A request for `//` crashes it.
 
-They are not fixed yet, so that the experiment can be repeated on the same code.
+The code here stays as it was, so the experiment can be repeated. The three fixes, each with a test that fails without it, are on the [`fixed-shop`](../../tree/fixed-shop) branch.
 
 ## What it doesn't show
 

@@ -1,0 +1,17 @@
+name: verify
+on: [push, pull_request]
+permissions: { contents: read }
+jobs:
+  the-two-missed-bugs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run verify -- ticket--lost-cent
+      - run: npm run verify -- ticket--wrong-day
+      - name: The table in the README matches the stored results
+        run: npm run table && git diff --exit-code README.md
